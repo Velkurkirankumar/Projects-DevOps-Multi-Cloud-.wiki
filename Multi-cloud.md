@@ -19,3 +19,6 @@
 - A disk typically needs a filesystem to be identified by OS. Windows supports NTFS and linux has many filesystems (ext4, xfs,..)
 - In window a disk can be partitioned and drives (C, D..) can be created
 - In linux, a disk can be partitioned and mounted
+
+![image](https://github.com/user-attachments/assets/4bfb306f-b9d4-430c-ae82-eb6239fd4f18)
+
