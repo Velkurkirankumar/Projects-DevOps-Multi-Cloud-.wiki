@@ -91,3 +91,23 @@
 - **Integration with Windows:** Seamlessly integrates with Windows environments, making it ideal for organizations using Microsoft products.
 
 - **Use Cases:** Commonly used for creating private clouds, virtual desktop infrastructure (VDI), and development/testing environments.
+
+
+## March 20
+
+## AWS Storage Services
+- **Storage Services offered by AWS**
+
+![image](https://github.com/user-attachments/assets/6e8c1674-29c6-4c39-b198-a387bad2198f)
+
+- In addition to the above services we also have EBS (Elastic Block Storage) which is used by virtual machines (EC2 instances)
+
+
+
+## Azure Storage Services
+
+
+
+
+
+
