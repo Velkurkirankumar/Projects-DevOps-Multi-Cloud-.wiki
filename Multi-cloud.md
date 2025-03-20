@@ -106,8 +106,47 @@
 
 ## Azure Storage Services
 
+- Storage Services offered by [ Azure](https://directdevops.blog/2025/03/20/multicloud-classroom-notes-20-mar-2025/#)
+
+![image](https://github.com/user-attachments/assets/718980e9-e14f-4930-93f2-b64df3590a36)
+
+### Categories
+
+- Disk Storage (Block Storage)
+- File Shares (Network Storage)
+- Blob Storage
+- Hybrid Storage Solutions
+- CDN
+
+### Activities
+
+- Managing Storage
+- Managing Backups & Archivals
+     - Full Backups
+     - Incremental Backups
+
+### SnapShot
+
+- This is copy of a disk at a particular time
+- Snapshots can be implemented using
+    - Terms
+    - Latency
+
+![image](https://github.com/user-attachments/assets/358d425d-7f0a-4ac8-abf0-c5ecda4afbc4)
 
 
+### Global Infra
+
+- [Azure Global infra](https://datacenters.microsoft.com/globe/explore/)
+- [AWS Global Infra](https://aws.amazon.com/about-aws/global-infrastructure/)
 
 
+### Cloud Infra categories
+
+- Region
+- Availability Zone
+- Edge Locations
+- PoP locations
+- 5G Zone
+- Local Zones (AWS)
 
