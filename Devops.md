@@ -63,3 +63,52 @@
 ![image](https://github.com/user-attachments/assets/90b0a969-a4ec-4297-acbb-2fc5feafadb7)
 
 
+## March 20
+
+
+### Git
+
+- Git has five stages, initially we will be focusing on three areas
+
+![image](https://github.com/user-attachments/assets/6773bcc1-673c-4feb-83eb-fda1dd188ebb)
+
+
+### Git Basic configuration
+
+- This configuration is done to set username and email id of the author
+- git config --global user.name "<your-username>"
+- git config --global user.email "<your-email>"
+- Our current focus areas
+
+
+![image](https://github.com/user-attachments/assets/bd390232-93de-48a4-aad5-8e71cf621ee9)
+
+
+## Local Repository
+
+- Create a new directory in your system and cd into it
+- Now execute git init to initialize a git repository
+
+
+![image](https://github.com/user-attachments/assets/56815daa-a66d-4e4b-abfc-8415038fd73d)
+
+
+
+## Working Tree
+
+- This is area of work for us
+- In this we make changes, add/delete files etc
+
+![image](https://github.com/user-attachments/assets/55d7952d-cbca-49da-bf3e-938612f5c454)
+
+
+### Staging Area
+
+- This is area where the changes can be staged to be part of a commit
+
+**Other things to know**
+
+- **log:** This represents the history of the repo.
+- **status:** This command represents what is your current status. For git the ideal status is working tree == local repo
+- **Tracked and Untracked files:** Tracked files represent the files which were part of any commit i.e. they are part of git repo, whereas untracked files are not part of the repo yet.
+
