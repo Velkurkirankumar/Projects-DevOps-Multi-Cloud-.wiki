@@ -112,3 +112,90 @@
 - **status:** This command represents what is your current status. For git the ideal status is working tree == local repo
 - **Tracked and Untracked files:** Tracked files represent the files which were part of any commit i.e. they are part of git repo, whereas untracked files are not part of the repo yet.
 
+
+## March 22
+
+### Git contd
+
+#### Overview
+
+![image](https://github.com/user-attachments/assets/bc5abe2d-aa74-4908-b20a-e542cb956fa2)
+
+
+- Lets create a new repo
+- Git doesnot consider empty folders as change. Git considers only files as changes
+- Every commit will have a unique commit id
+
+![image](https://github.com/user-attachments/assets/1dc30b71-92cd-4c22-bcef-3a03c11919d7)
+
+
+- In Git we have a concept of reference object, We have two reference objects
+    - branch
+    - tag
+
+- In Git by default we are working on a branch called as master
+- According to our understanding so far, A branch points to the latest commit
+
+
+**Commands used**
+
+```
+git log
+git status
+git log --oneline
+git restore --staged <file path>
+```
+
+![image](https://github.com/user-attachments/assets/97457670-6fd4-4fdb-bae2-1ce17f32f155)
+
+- Git internally uses SHA1 hash for everything
+
+- **Commit:** This is hash of changes, parent commit, author, date time, message
+
+**For git**
+
+- file: blob
+- folder: tree
+
+### Git Contd..
+
+**To Staging Area**
+
+- Add all changes git add -A
+- Add only modified files but not untracked
+
+**ignoring files**
+
+- To ignore certain files, in the root folder of repository create a file called as .gitignore
+- To remove all untracked files from working tree git clean -fd .
+
+**Git branch**
+
+- [Refer Here](https://www.atlassian.com/git/tutorials/using-branches) for docs
+- Branch always points to latest commit on it
+- In Git default branch is master and now a days majority of the organizations have moved to main as default branch.
+- To rename branch git branch -m <new-name>
+- To create a new branch git branch <new-branch-name>
+
+![image](https://github.com/user-attachments/assets/c555b725-ca87-4401-a62b-e03a8d50eb49)
+
+- To checkout to a branch (HEAD pointing to other branch)
+
+![image](https://github.com/user-attachments/assets/d586bde0-cb00-4645-86d5-984d2140a2fb)
+
+
+![image](https://github.com/user-attachments/assets/0a5f801b-c419-40eb-afa3-52c39ae76f36)
+
+
+- Now lets do a couple of commits
+
+![image](https://github.com/user-attachments/assets/6d1992ac-19c4-4685-b5c3-9bdefa1c9d00)
+
+![image](https://github.com/user-attachments/assets/404f1e65-f6bc-4eac-a305-e26cd23614e5)
+
+- Lets checkout to main
+
+#### Git Tag
+
+- [Refer Here](https://www.atlassian.com/git/tutorials/inspecting-a-repository/git-tag) for docs
+- Tag always points to a specific commit
