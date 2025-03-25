@@ -1,4 +1,4 @@
-## march 18
+# march 18
 
 ### Aws and Azure cloud
 
@@ -23,7 +23,7 @@
 ![image](https://github.com/user-attachments/assets/4bfb306f-b9d4-430c-ae82-eb6239fd4f18)
 
 
-## March 19
+# March 19
 
 ### Disk Performance
 - **Hardware Types**: Disks have the following hardware types
@@ -60,40 +60,16 @@
 
 - **Overview:** VMware is a leading provider of virtualization and cloud computing software, founded in 1998 and now a subsidiary of Dell Technologies. Its primary product is the VMware hypervisor, which allows multiple VMs to operate on a single physical server, each capable of running its own operating system.
 
-**Key Features:**
-
-- **Type 1 Hypervisor:** VMware's hypervisor runs directly on the hardware, providing high performance and resource management.
-
-- **Product Suite:** Includes VMware vSphere for server virtualization, VMware NSX for network virtualization, and VMware Cloud on AWS for cloud services.
-
-- **Use Cases:** Widely used in enterprise environments for server consolidation, disaster recovery, and cloud infrastructure.
-
 **KVM (Kernel-based Virtual Machine)**
 
 - **Overview:** KVM is an open-source virtualization technology integrated into the Linux kernel. It transforms Linux into a Type 1 hypervisor, allowing it to host multiple isolated VMs.
-
-**Key Features:**
-
-- **Performance:** Offers near-native performance due to its integration with the Linux kernel and support for hardware-assisted virtualization (Intel VT or AMD-V).
-
-- **Scalability:** Capable of running thousands of VMs on a single host, making it suitable for both small businesses and large data centers.
-
-- **Cost-Effectiveness:** Being open-source, KVM has no licensing costs and benefits from community support and continuous development.
 
 **Hyper-V**
 
 - **Overview:** Hyper-V is Microsoft’s hardware virtualization product that allows users to create and manage VMs. It is included in Windows Server and some client versions of Windows.
 
-**Key Features:**
 
-- **Type 1 Hypervisor:** Runs directly on the host hardware, providing efficient resource utilization.
-
-- **Integration with Windows:** Seamlessly integrates with Windows environments, making it ideal for organizations using Microsoft products.
-
-- **Use Cases:** Commonly used for creating private clouds, virtual desktop infrastructure (VDI), and development/testing environments.
-
-
-## March 20
+# March 20
 
 ## AWS Storage Services
 - **Storage Services offered by AWS**
@@ -151,7 +127,7 @@
 - Local Zones (AWS)
 
 
-## March 22
+# March 22
 
 ### Blob Storage
 
@@ -246,7 +222,7 @@ Upload any file (png or mp3 or mp4 or pdf)
 - Ensure you can access over http(s)
 - Delete the buckets
 
-## March 23
+# March 23
 
 ### S3 Contd
 
@@ -316,3 +292,39 @@ Upload any file (png or mp3 or mp4 or pdf)
 ![image](https://github.com/user-attachments/assets/ffdc0c23-5920-4e54-b582-c188826db39b)
 
 - If the access patterns are not predictable then use intelligent tiering.
+
+
+# March 25
+
+## S3
+
+- Note: For screenshots watch recording
+
+## Versioning
+
+- S3 buckets versioning can be enabled and suspended
+- Navigate to the Bucket -> Properties -> Bucket Versioning -> Enable
+- Generally it is recommended to enable versioning, we can write a lifecycle to delete/move to cheaper storages older versions
+
+## Prefix
+
+- The buckets which we have created so far are called as General Purpose Buckets.
+- Each blobs name with folder path is called as prefix
+
+## Requester Pays
+
+- S3 charges for storage and access,
+- I can have s3 bucket and enable requester pays i.e. storage cost will be paid by me and request cost will be paid by requester (who is generally other 
+  aws account)
+
+## S3 Static Website Hosting
+
+- Since s3 is capable of urls, we can configure s3 to host a website
+- A static website referes to a website developed in html, css and javascript
+- Upload website from [here](https://www.free-css.com/free-css-templates/page295/applight)
+
+![image](https://github.com/user-attachments/assets/f2077c73-f674-4a7f-83d8-d5f26323a4ac)
+![image](https://github.com/user-attachments/assets/698c1686-67c9-480e-a7b0-407b4511d2e5)
+
+
+![image](https://github.com/user-attachments/assets/0596b0bf-e2fb-4023-8543-c907ffdc5e8f)
