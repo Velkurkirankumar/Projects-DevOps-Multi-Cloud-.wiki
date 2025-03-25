@@ -1,4 +1,4 @@
-# march 18
+# March 18
 
 ### Aws and Azure cloud
 
