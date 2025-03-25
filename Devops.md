@@ -1,4 +1,4 @@
-## March 18th
+# March 18th
 
 # DevOps
 
@@ -22,7 +22,7 @@
 
 
 
-## March 19th
+# March 19th
 
 ### Version Control Systems (VCS)
 - This is a source code repository which stores code and also the history which represents
@@ -62,8 +62,7 @@
 
 ![image](https://github.com/user-attachments/assets/90b0a969-a4ec-4297-acbb-2fc5feafadb7)
 
-
-## March 20
+# March 20
 
 
 ### Git
@@ -113,7 +112,7 @@
 - **Tracked and Untracked files:** Tracked files represent the files which were part of any commit i.e. they are part of git repo, whereas untracked files are not part of the repo yet.
 
 
-## March 22
+# March 22
 
 ### Git contd
 
@@ -157,6 +156,8 @@ git restore --staged <file path>
 - file: blob
 - folder: tree
 
+# March 23
+
 ### Git Contd..
 
 **To Staging Area**
@@ -199,3 +200,72 @@ git restore --staged <file path>
 
 - [Refer Here](https://www.atlassian.com/git/tutorials/inspecting-a-repository/git-tag) for docs
 - Tag always points to a specific commit
+
+
+# March 25
+
+### Branches
+
+- Bringing the changes from one branch to another
+    - Merging
+    - Rebase
+    - Cherry-pick (specific commits not complete branch)
+- [Refer Here](https://www.atlassian.com/git/tutorials/using-branches/git-merge) for merge documentation
+
+### Lab Setup
+
+- I have create a local repo to simulate the below graph
+
+![image](https://github.com/user-attachments/assets/27b336a8-8531-4d39-8c48-a9b827e3c0e5)
+
+### Merge Instructions
+
+- Always check out to destination branch (branch which wants changes)
+
+```
+git checkout <destination-branch-name>
+```
+
+- Execute the command to merge from the source branch (branch from which changes are requrired)
+
+```
+git merge <source-branch>
+```
+
+### Fast Forward Merge
+
+- Overview
+
+![image](https://github.com/user-attachments/assets/08d3894f-2104-4171-8e91-7a2df5910318)
+
+- Commands
+
+![image](https://github.com/user-attachments/assets/2cd94180-5ae1-495f-be7e-fc9f90b1f61f)
+
+### Merge (Standard)
+
+- Overview
+
+![image](https://github.com/user-attachments/assets/39756edd-667b-47e7-92aa-a4b8c0ef6663)
+
+- use the same commands
+
+### Rebase
+
+- Overview
+
+![image](https://github.com/user-attachments/assets/0d47547d-e428-4e10-98d0-70ce77a33da4)
+
+- [Refer Here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase) for docs.
+
+- **Commands:**
+      - checkout to destination or target branch git checkout <destination-branch-name>
+      - rebase from source branch git rebase <source-branch>
+
+![image](https://github.com/user-attachments/assets/da73e882-b6db-43dd-baf9-f62deb4a44d1)
+
+### Merge-conflicts
+
+- [Refer Here](https://www.atlassian.com/git/tutorials/using-branches/merge-conflicts) for docs
+
+![image](https://github.com/user-attachments/assets/65131ef7-ccde-4410-8257-9d3dd90a04ce)
