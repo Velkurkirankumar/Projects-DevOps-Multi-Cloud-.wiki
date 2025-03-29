@@ -328,3 +328,66 @@ Upload any file (png or mp3 or mp4 or pdf)
 
 
 ![image](https://github.com/user-attachments/assets/0596b0bf-e2fb-4023-8543-c907ffdc5e8f)
+
+
+# March 26
+
+## Directory and Table Buckets
+
+- These are two new types of buckets added.
+     - Directory Buckets: They use file paths rather than prefixes, This is useful for data lakes
+     - Table Buckets: This is based on Apache Iceberg to store the data in tabular formats for quick retireval
+- They are used for storing semistructure data in large volume Data Pipelines.
+
+## Cross region Replications
+
+- When the data is added to one bucket either all content or some selected content based on prefixes can be synced to other buckets in other regions
+
+![image](https://github.com/user-attachments/assets/23da15e9-e3a1-4ae9-9185-d9d2f15c3821)
+
+- Navigate to Management -> Replication Rules
+
+## Storage in Azure
+- [ Azure](https://directdevops.blog/2025/03/26/multicloud-classroom-notes-26-mar-2025/#) Storage Account is a service offered by Azure which handles
+     - blob storage
+     - Table Storage
+     - File Shares
+     - Queue Storage
+- In Azure Blob Storage has 3 types
+     - Page Blob: Hard disks
+     - Block Blob: blobs (like s3 objects)
+     - Append Blod: for log files
+- Azure Global Infra:
+     - Azure has two types of regions
+         - regions
+         - regions with zones
+
+- [Azure Storage Accounts](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview)
+- [Storage Account types](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview#types-of-storage-accounts)
+- [Azure Storage Redundancy](https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy)
+- [Durability And Availability](https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy#durability-and-availability-parameters)
+- [Access Tiers](https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview)
+
+
+
+# March 27
+
+## Azure Resource Creation
+
+- Resources can be create only in Resource Groups
+
+![image](https://github.com/user-attachments/assets/94b7dcbf-3bda-44c4-8b31-85911d04950b)
+
+
+- Creating [storage account](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create?tabs=azure-portal)
+- Pattern for storage account blob url
+
+```
+https://<storage-acc-name>.blob.core.windows.net/<container>/<blob-path>
+https://qtstorageaccount27march.blob.core.windows.net/documents/1.txt
+```
+
+- [Enable versions in Azure Storage Account](https://learn.microsoft.com/en-us/azure/storage/blobs/versioning-enable?tabs=portal)
+- [Host a static website](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blob-static-website)
+- [Lifecycle Transitions/Lifecycle policy](https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-policy-configure?tabs=azure-portal): Move from one Archive tier to another based on rules
+- [ReHydrate](https://learn.microsoft.com/en-us/azure/storage/blobs/archive-rehydrate-overview)
