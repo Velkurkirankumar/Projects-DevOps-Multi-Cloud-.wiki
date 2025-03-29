@@ -269,3 +269,103 @@ git merge <source-branch>
 - [Refer Here](https://www.atlassian.com/git/tutorials/using-branches/merge-conflicts) for docs
 
 ![image](https://github.com/user-attachments/assets/65131ef7-ccde-4410-8257-9d3dd90a04ce)
+
+
+# March 26
+
+## Rebase Conflicts
+
+- We can get merge conflicts during rebase as well
+- Watch classroom video for example
+
+## Cherry pick
+
+- [Refer Here](https://www.atlassian.com/git/tutorials/cherry-pick) for docs
+
+![image](https://github.com/user-attachments/assets/7c7b4630-36d2-481e-adbb-32baa8857f6b)
+
+
+## Interactive Rebase
+
+### Change the commit message of latest commit
+
+- Fixing commit message of latest commit
+
+![image](https://github.com/user-attachments/assets/3f187b0c-fc72-42c2-a9e5-48dbc0b871fd)
+
+
+### Watch classroom video for
+- Changing older commit messages
+- Deleting commits
+- combining commits (squash)
+- rework on older commit
+
+
+
+# March 27
+
+## Recovering Deleted commits
+- Git has two types of logs
+    - log
+    - ref-log: This is a permanent log but available only in .git folder
+- Watch classroom video for steps
+
+## Detached Head
+- Detached Head refers to a state where HEAD is pointed towards a commit rather than a branch.
+- We can use this for verifying changes but never start committing changes in this case, as changes might be lost.
+- Best Practice: If you want to work on the older commit,
+     - checkout to that commit
+     - create a branch from there git switch -c "<branch-name>"
+     - Now make changes in this branch
+     - if the changes are required any where else use merge or cherry-pick.
+
+## Remote
+
+- Git remote is another repo which is ideally containing the same code as yours.
+- Git Remote can be hosted
+     - locally on your system for local usage (This doesnot make sense)
+     - Organizations hosting git on servers owned by them (Self Hosted Git)
+          - Gitolite
+          - Gerrit (Hosting + Code Reviews)
+          - Gitlab Self Hosted Version
+          - GitHub Enterprise (SelfHosted)
+
+     - Cloud Hosted Git Remotes Cloud deployment consulting
+          - GitHub
+          - [ Azure](https://directdevops.blog/2025/03/27/devops-classroom-notes-27-mar-2025/#) Source Repos
+          - AWS Code Commit
+          - Atlassian Bit Bucket
+          - GitLab
+
+## Fourth Area of Git
+- Remote Repo
+
+![image](https://github.com/user-attachments/assets/345c9a96-3d50-4f82-9ad2-0760a575caf4)
+
+
+## Terms
+- Clone: When you donot have local copy of the repo and want it on your system you perform clone
+- pull: to get the latest commits into your local repo (need to dive more)
+- push: to send the commits from your local repo to remote repo
+- Every remote repo has a url and a name. origin is the default remote repo name.
+
+## Lets create a repo in github
+- In github we can create public repos or private repos.
+- Let me create a public repo
+
+![image](https://github.com/user-attachments/assets/06cbb276-f43e-410c-9577-8230299697e7)
+
+## Lets clone a repo
+
+- Let clone git clone repo-url
+
+![image](https://github.com/user-attachments/assets/ae3d26d8-004f-44f6-8839-e85e244ef3a7)
+
+- lets cd into folder and execute git commands
+
+![image](https://github.com/user-attachments/assets/ca70da7c-96bf-4669-afd3-d29060bc07a7)
+
+- Lets create a commit and push the changes
+
+
+
