@@ -1,10 +1,13 @@
 # March 18th
 
-# DevOps
+# DevOps  [**To know more about DevOps click upon me :)**](https://about.gitlab.com/topics/devops/#dev-ops-defined)
+
+- DevOps combines development (Dev) and operations (Ops) to increase the efficiency, speed, and security of software development and delivery compared to traditional processes. A more nimble software development lifecycle results in a competitive advantage for businesses and their customers.
+
+![image](https://github.com/user-attachments/assets/2908912b-5ee3-4244-a15e-b6bc91ba41de)
 
 
-
-**One of the major areas of DevOps is building and maintainting Pipelines**
+**One of the major areas of DevOps is building and maintaining Pipelines**
 
 
 
