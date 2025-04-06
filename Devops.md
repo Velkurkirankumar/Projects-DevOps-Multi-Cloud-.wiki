@@ -642,4 +642,71 @@ npm run test
 ![image](https://github.com/user-attachments/assets/8eb9e8cb-89c6-4c20-93b0-c7a321e9677e)
 
 
+# April 6
 
+## CI-CD Engines
+- This software helps in building CI/CD Pipelines
+- A Pipeline is set of steps that needs to be executed in some order
+- Popular Options:
+    - Jenkins
+    - Bamboo
+    - Azure DevOps
+    - Github Actions
+    - Gitlab CI
+
+- Popular styles of pipelines
+    - UI Enabled Pipeline Creations:
+        - Jenkins (Free Style Projects)
+        - Azure DevOps (Classic Pipelines)
+    - Pipeline as Code: Pipeline steps are part of version control.
+
+### Azure DevOps
+- Azure DevOps offers complete ALM (Application Lifecycle Management) tools i.e. it offers
+    - Boards (Plan, Organize projects)
+    - Azure Source Repos (Version Control)
+    - Azure Pipelines
+    - Azure Test Plan
+    - Azure Artifacts
+- Azure DevOps Has [two major options](https://azure.microsoft.com/en-us/pricing/details/devops/azure-devops-services/)
+    - Azure DevOps Server
+    - Azure DevOps Service
+
+- [Signup For Azure Devops](https://learn.microsoft.com/en-us/azure/devops/user-guide/sign-up-invite-teammates?toc=%2Fazure%2Fdevops%2Fget-started%2Ftoc.json&view=azure-devops&tabs=microsoft-account)
+- Azure DevOps Organization: [Refer Here](https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/create-organization?view=azure-devops) for creation, For creating [Projects](https://learn.microsoft.com/en-us/azure/devops/organizations/projects/create-project?view=azure-devops&tabs=browser)
+
+![image](https://github.com/user-attachments/assets/d963d38b-ed38-4928-9117-7bdc4841cdbb)
+
+
+- Findout the following terms in the context of Agile
+    - Epic
+    - User Story
+    - Product Backlog
+    - Sprint Backlog
+    - Daily Standup Meetings
+
+#### Azure Source Repos
+- Azure DevOps has a way to host version control systems. It supports git and TeamFoundation Version Control
+- Azure DevOps Notifications can be linked to [microsoft teams](https://learn.microsoft.com/en-us/azure/devops/service-hooks/services/teams?view=azure-devops)
+
+#### Azure Pipeline Agents
+- Agents are the systems where the pipelines are executed.
+- [Agent types](https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/agents?view=azure-devops&tabs=yaml%2Cbrowser)
+    - Microsoft Hosted Agents
+    - Self Hosted Agents
+
+#### Activity
+- Import Spring petclinic into Azure DevOps Source Repos and ensure main is the default branch. [Refer Here](https://dev.azure.com/khajatech/DevOps2025/_git/spring-petclinic.git)
+
+![image](https://github.com/user-attachments/assets/af9e5a65-0ef0-44da-b2bb-e59fadfac1a0)
+
+
+- Set Git Credentials via ssh preferably
+
+![image](https://github.com/user-attachments/assets/0f282a21-9af5-4ce2-a357-3e8e48511fff)
+
+- Now create a develop branch
+- Watch classroom video for basic pipeline
+- Next Steps:
+    - Configuring Self Hosted Agents
+    - Learning to write basic pipelines in yaml
+- Exercise: [YAML and JSON](https://www.youtube.com/watch?v=ggOmHlnhPaM&list=PLuVH8Jaq3mLud3sVDvJ-gJ__0zd15wGDd&index=15)
