@@ -370,5 +370,276 @@ git merge <source-branch>
 
 - Lets create a commit and push the changes
 
+# March 28
+
+## Git Remote Repos contd
+
+- Every remote repo added to the git brings in additional branches
+- One local repo can be connected to more than one remote repos.
+- The command to push the changes is
+
+### git push <remote-name> <branch-name>
+
+![image](https://github.com/user-attachments/assets/6e406927-5018-4225-baac-b7adc056b776)
+
+- Git pull fetch + merge : DO this when you dont have local changes
+- git pull –rebase fetch + rebase: DO this when you have local changes for cleaner history.
+- Git push => git push <default-remote> <upstream branch>
+- Upstream branch: For the local branch in your repo what is the equivelent remote branch
+- Syncing changes from one remote repo to other is a straight forward
+     - Add two repos as remote to you local repo (clone from source repo and add remote of the destination)
+     - now push branches by using git push <dest-remote> <branch>
+
+### Developer Workflows
+
+- Developer will be working on new features or defects
+- Note: Watch the classroom recording
+
+
+# April 1
+
+## Continuous Integration (CI)
+
+- To solve the problems with Big Bang Integration, Continuous Integration was proposed
+- The Basic Idea of CI is
+      - Perform Integration of all components on every change by any component, initially it might fail
+- CI =
+    - Build/package the code
+    - Run tests:
+         - unit tests, integration tests
+         - smoke tests, sanity tests
+    - Static Code Analysis
+
+- Who should run CI?
+    - Manual: Not feasible
+    - Automated
+
+- To Perform Automated CI, We need [ softwares](https://directdevops.blog/2025/04/01/devops-classroom-notes-01-apr-2025/#). This is what CI/CD Engine is all about. Some Examples
+    - Cruise Control
+    - Jenkins/Hudson
+    - Azure DevOps
+    - Github Actions
+
+#### Basic Principle of Automate
+- Know manual steps
+- Improve Readabililty:
+    - automated steps
+    - executions
+
+#### Manual steps
+
+###### Building/Packaging the code
+
+- I will be focusing of 4 tech stacks
+    - java
+    - .net
+    - python
+    - react/angular using node js
+- We will Docker build steps
+
+### Running Applications
+#### Categorization
+- Compiled: executable with no extra installation 
+    - C
+    - C++
+    - Golang
+- Interpreted: directly run code with installed interpretor
+    - Python
+    - node js
+- Hybrid: Get IL/Bytecode and run on IL with install runtime
+    - Java
+    - C#
+
+![image](https://github.com/user-attachments/assets/1c090dc0-03c4-4bbb-a0da-c5fc51907569)
+
+
+#### Java
+
+- Basic Build steps
+- [Refer Here](https://directdevops.blog/2025/04/01/devops-classroom-notes-01-apr-2025/cicd33.png)
+
+#### Exercise
+- Compile a C language hello-world code
+- Findout what GNU make tool.
+
+# April 3
+
+### Lab setup for building java projects
+
+- Create a free tier ubuntu vm on azure or aws
+
+#### Tools helping Building java code
+- We have javac which is basic java compiler
+- For larger projects in very intitial phases, javac was used with make files
+- [Apache Ant](https://ant.apache.org/) was introduced which helps in building java projects. Ant projects have build.xml which will have build instructions. The build.xml is configuration of what has to be done
+
+#### Maven
+
+- Maven is a tool that is introduced to manage projects. Maven
+    - manages dependencies
+    - performs build, package, artifact management
+    - create documentations
+- Maven uses Convention over Configuration model
+
+#### Setup on Ubuntu
+
+- Install openjdk 17
+
+```sudo apt install openjdk-17-jdk -y```
+
+- Install [maven](https://maven.apache.org/)
+
+```sudo apt install maven -y
+```
+```
+mvn --version
+Simple maven commands mvn <goal>
+```
+- Simple maven commands mvn <goal>
+```
+mvn compile
+mvn test
+mvn package
+```
+
+- Conventions:
+     - [pom.xml](https://maven.apache.org/guides/introduction/introduction-to-the-pom.html) file is required in the root directory of the project
+     - [Folder structure](https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html)
+- We have created a pom.xml file with following content
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>io.learningthoughts.projects</groupId>
+    <artifactId>helloworld</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+    </properties>
+    <dependencies>
+        <!-- https://mvnrepository.com/artifact/software.amazon.awssdk/s3 -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>s3</artifactId>
+            <version>2.31.6</version>
+            <scope>compile</scope>
+        </dependency>
+    </dependencies>
+
+</project>
+```
+
+- We have created the folder structure src/main/java
+![image](https://github.com/user-attachments/assets/2498f7a5-
+97cd-40d1-b83a-e07dee593366)
+
+
+- Now execute mvn compile
+![image](https://github.com/user-attachments/assets/fbbcc155-34be-46b3-afc1-719007b7dd49)
+
+- To package mvn package
+![image](https://github.com/user-attachments/assets/c077ceed-7fb4-4975-b9c2-af3983c464b0)
+
+- Projects skeleton or structure can be created using archetypes
+
+```
+mvn archetype:generate \
+  -DgroupId=io.learningthoughts \
+  -DartifactId=generated \
+  -DarchetypeArtifactId=maven-archetype-quickstart \
+  -DarchetypeVersion=1.5 \
+  -DinteractiveMode=false
+```
+
+# April 4
+
+## Building Java Code using Maven
+
+- Maven Goals:
+    - [Refer Here](https://www.baeldung.com/maven-goals-phases) to this article
+- [POM Schema](https://maven.apache.org/pom.html)
+- Maven Projects are generally organized in two styles
+    - pom.xml with src folder (default structure): This represents a single project. Spring petclinic
+    - pom.xml with modules which are directories which contain child poms[Broadleaf](https://github.com/BroadleafCommerce/DemoSite)
+
+- Commands
+   - mvn <phase>:
+        - mvn package
+
+   - mvn :
+        - mvn clean package
+
+![image](https://github.com/user-attachments/assets/f7f4e317-f2c9-4400-917a-39e2dc474093)
+
+
+
+# April 5
+
+## Maven Contd..
+
+- Maven Remote Repositories can be hosted using Many tools
+    - Jfrog Artifactory
+    - Nexus
+    - Github Pacakges
+    - Azure Artifacts
+
+### Lets redefine CI
+- CI = build + test + package + archiveArtifact
+- Sample Projects
+    - [Spring petclinic](https://github.com/spring-projects/spring-petclinic)
+    - [Broadleaf Demosite](https://github.com/BroadleafCommerce/DemoSite)
+
+#### Activity: Build a Java Project
+- This project requires jdk 17 and maven 3.9.9
+- This requires downloading and setting up maven, refer classroom video for steps
+
+#### Activity: Build a Java Project which has maven wrapper
+- This project requires jdk 17 and maven 3.9.9
+
+```./mvnw package```
+
+### Gradle
+- This was introduced by google for building andriod projects
+- Gradle has features for both ant and maven
+- Gradle has a feature of incremental build
+
+#### Compare Maven and Gradle
+- Here's how some common tasks compare between Maven and Gradle:
+
+| Task             | Maven Command              | Gradle Command          |
+|------------------|----------------------------|--------------------------|
+| Clean            | `mvn clean`                | `./gradlew clean`        |
+| Compile          | `mvn compile`              | `./gradlew build`        |
+| Run Tests        | `mvn test`                 | `./gradlew test`         |
+| Package JAR      | `mvn package`              | `./gradlew jar`          |
+| Add Dependencies | Edit `pom.xml`             | Edit `build.gradle`      |
+
+
+
+### Building .net core projects
+
+- Install .net sdk 9 [Refer Here](https://learn.microsoft.com/en-us/dotnet/core/install/linux-ubuntu-install?tabs=dotnet9&pivots=os-linux-ubuntu-2404#ubuntu-2404) for steps
+- Projects:
+    - [eShop](https://github.com/dotnet/eShop)
+    - [nopCommerce](https://github.com/nopSolutions/nopCommerce)
+
+### Building reactjs projects using npm
+- Lets try build,test, package of a react js aplication
+- [todoMvc](https://github.com/tastejs/todomvc) is sample repo
+- To install node and npm i prefer [nvm](https://github.com/nvm-sh/nvm?tab=readme-ov-file#install--update-script)
+- Basic steps: Navigate to package.json to find out scripts
+- Generally
+```
+npm install
+npm run build
+npm run test
+```
+
+- There are other alternatives like npx, yarn etc…
+![image](https://github.com/user-attachments/assets/8eb9e8cb-89c6-4c20-93b0-c7a321e9677e)
+
 
 
