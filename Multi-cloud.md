@@ -391,3 +391,166 @@ https://qtstorageaccount27march.blob.core.windows.net/documents/1.txt
 - [Host a static website](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blob-static-website)
 - [Lifecycle Transitions/Lifecycle policy](https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-policy-configure?tabs=azure-portal): Move from one Archive tier to another based on rules
 - [ReHydrate](https://learn.microsoft.com/en-us/azure/storage/blobs/archive-rehydrate-overview)
+
+
+# April 1
+
+#### Disk Storage
+- A virtual disk in a cloud caters to one virtual machine generally.
+- Cloud offerings generally charge for hardware utilization.
+- If the disk and virtual machine are created from same physical server
+    - disk will have temporary/ephemeral storage i.e. shutting down the vm will erase data
+- If the disk and virtual machine are created from different physical servers
+    - disks will have persistent/non ephemeral storage i.e. shuttidng down the vm will not erase data
+#### AWS:
+- Non ephemeral/persistent disks are called as EBS Volumes
+- ephemeral/temporary disk are called as instance storages.
+#### Azure:
+- Non ephemeral/persistent disks are called as Managed Disks
+- ephemeral/temporary disksts are called as Temp/Local Disks.
+- In both clouds the os disk (root volume) has to be persistent
+- No cloud allows you to reduce disk size, they support only increasing the sizes
+- VM Size has impacts on disk performance
+- The compressed copy of the disk contents is called as snapshot (Backup of a disk)
+- Snapshots are generated either incrementally or as part of full backups
+
+#### AWS Disk Storage for single ec2 instance
+- AWS has two types of disks
+    - EBS Volumes:
+        - Default storage type for all root volume (disk with OS in it)
+        - This is supported in all ec2 instance types.
+        - Size is flexible
+        - Max number of EBS Volumes have nothing to do with instance types
+
+    - Instance Storage:
+        - This is supported only by few instance types
+        - Sizes are fixed
+        - Max number of instance stores are defined in instance type.
+
+#### Disk Hardware types supported by AWS
+- ssd
+- hdd
+- magnetic
+
+#### Azure Disk Storage for single VM
+- Azure has two types of disk
+- Persistent
+    - OS Disk: Persistent and is supposed to be boot disk
+    - Data Disk: Additional persistent disks, Number of Data disks also depends on VM Size.
+- Temporary
+    - Local Disk: Is more common is Azure
+        - This is temporary disk
+        - Size of Local Disk is fixed and is dependent on VM Size
+- Disk Hardware types supported by Azure
+    - ssd
+    - hdd
+
+
+# April 3
+
+### MVP FOR Cloud And DevOps Engineers
+
+```
+Cloud + DevOps
+Engineer (0-2)
+CI/CD (Git, GitHubActions/AzureDevOps/Jenkins)
+Terraform
+Containers
+Docker
+Kubernetes
+Python (scripting)
+Bash
+Cloud:
+Compute (VM)
+Networking
+Storage
+```
+
+### Engineer (2-5)
+```
+ CI/CD (Git, GitHubActions/AzureDevOps/Jenkins)
+ Terraform
+ Containers
+   Docker
+   Kubernetes (RBAC, ARGO CD, Istio)
+ Python API, Serverless (AWS Lambda)
+ Bash
+ Cloud: (Add Automation with Terraform/Cloud Formation/Azure Bicep)
+   Compute (VM, App Services, Serverless)
+   Networking  (LB, VPN Networking)
+   Storage (Access)
+ Observability
+```
+
+### Sr Engineer (5+)
+```
+ Design (Case studies)
+ CI/CD (Git, GitHubActions/AzureDevOps/Jenkins)
+ Terraform
+ Containers
+   Docker
+   Kubernetes (RBAC, ARGO CD, Istio)
+ Python API, Serverless (AWS Lambda)
+ Bash
+ Cloud: (Add Automation with Terraform/Cloud Formation/Azure Bicep)
+   Compute (VM, App Services, Serverless)
+   Networking  (LB, VPN Networking)
+   Storage (Access)
+ Observability
+```
+
+# April 4
+
+### Disk and Network Storages
+
+- Activities:
+    - Creating the disks and attaching the disks to vms (vm disks)
+    - Creating the network disks and attaching the disks to vms
+        - Third party disk
+        - File systems
+    - Performance and sizing
+    - Increasing disk sizes and making it usable in Virtual machines
+    - Backups and backup retentions
+    - Replicating or recreating disks in other regions
+    - Disk Encryptions
+
+### Creating Disks and Attaching them to EC2 instances in AWS
+- Create an ec2 instance with ubuntu with only root disk
+- In AWS, the disk and ec2 instance should belong to the same zone,
+- Lets create a disk of size 1 GB in same zone as ec2
+- Now Attach the disk the ec2 instance
+- To effective deal with mounting, go through following linux topics
+    - lsblk
+    - mkfs
+    - mount
+    - fstab
+    - [disk partitions](https://www.digitalocean.com/community/tutorials/create-a-partition-in-linux)
+    - [extending partition](https://learn.microsoft.com/en-us/windows-server/storage/disk-management/extend-a-basic-volume)
+
+### Diffferent Volume Types
+- General purpose 2
+- General Puprose 3
+- Provisioned IOPS io1
+- Provisioned IOPS io2
+- Cold HDD
+- Throughput optimized HDD
+- Magnetic
+
+Here is a comparison of the various AWS EBS volume types with respect to IOPS, Throughput, Minimum Size, and Maximum Size:
+
+| Volume Type                     | IOPS                                                                 | Throughput                                                                 | Min Size  | Max Size  |
+|----------------------------------|----------------------------------------------------------------------|------------------------------------------------------------------------------|-----------|-----------|
+| General Purpose SSD (gp2)       | 100 to 16,000 IOPS (3 IOPS per GiB, burst up to 3,000 IOPS for smaller volumes) | Up to 250 MiB/s (burst)                                                     | 1 GiB     | 16 TiB    |
+| General Purpose SSD (gp3)       | Baseline of 3,000 IOPS, provisionable up to 16,000 IOPS              | Baseline of 125 MiB/s, provisionable up to 1,000 MiB/s                      | 1 GiB     | 16 TiB    |
+| Provisioned IOPS SSD (io1)      | Up to 256,000 IOPS depending on instance type and size               | Up to 4,000 MiB/s depending on configuration                                | 4 GiB     | 16 TiB    |
+| Provisioned IOPS SSD (io2)      | Up to 256,000 IOPS depending on instance type and size               | Up to 4,000 MiB/s depending on configuration                                | 4 GiB     | 16 TiB    |
+| Throughput Optimized HDD (st1)  | Baseline: 40 MiB/s per TiB; Burst: up to 500 MiB/s                   | Burst throughput: up to 500 MiB/s; baseline scales with volume size         | 125 GiB   | 16 TiB    |
+| Cold HDD (sc1)                  | Baseline: lower than st1; Burst: up to 250 MiB/s                     | Burst throughput: up to 250 MiB/s; baseline scales with volume size         | 125 GiB   | 16 TiB    |
+| Magnetic (Standard)             | Very low and inconsistent performance                                | Limited throughput; not recommended for new workloads                       | N/A       | Up to 3 TiB |
+
+
+
+### Key Observations:
+- SSD-backed volumes (gp2, gp3, io1, io2) are optimized for high IOPS and consistent performance. They are ideal for transactional workloads.
+- HDD-backed volumes (st1, sc1) are optimized for throughput-intensive workloads. They perform best with large sequential I/O operations.
+- Magnetic disks are legacy storage options and are not recommended for new workloads due to their limited performance capabilities.
