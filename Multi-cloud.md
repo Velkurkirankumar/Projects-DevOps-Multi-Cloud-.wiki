@@ -554,3 +554,53 @@ Here is a comparison of the various AWS EBS volume types with respect to IOPS, T
 - SSD-backed volumes (gp2, gp3, io1, io2) are optimized for high IOPS and consistent performance. They are ideal for transactional workloads.
 - HDD-backed volumes (st1, sc1) are optimized for throughput-intensive workloads. They perform best with large sequential I/O operations.
 - Magnetic disks are legacy storage options and are not recommended for new workloads due to their limited performance capabilities.
+
+
+# April 5
+
+## Disk Storage activities
+### Windows
+- Lets create an additional disk of 2 GB to an windows server
+- This additional disk will be partioned into two volumes of 1 GB each
+- Now lets increase the disk size to 3 GB and increase the size of first partition to 2 GB
+- Watch classroom recording
+
+### Linux
+- In Linux, we have disks
+- Disk can be partitioned (option)
+- Partitioned disks can be mounted to a folder
+- [Refer Here](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/attach-disk-portal) for steps to partition and mount disks
+
+### Activity 1: Attaching, Mounting and Extending Disks
+- Attaching disks to AWS EC2 Linux Instance (Ubuntu)
+- Create Partitions
+- Extend partitions
+- Repeat the similar activity on Azure
+- Watch Classroom Recording.
+
+### Activity 2: Backup of the Disks
+- In Cloud, We use a term called as snapshot to refer a backup of disk
+- Creating a disk backup manually in AWS
+
+![image](https://github.com/user-attachments/assets/76ee37c7-442f-4676-8e77-ee01cc1a9a9a)
+
+![image](https://github.com/user-attachments/assets/2a700a61-ea90-49f8-807b-2b73b404a9e1)
+
+![image](https://github.com/user-attachments/assets/c32a84b9-8383-4b55-812e-4f9c0a59fe62)
+
+- AWS Snapshots are incremental in nature
+- Creating a disk backup manually in Azure
+![image](https://github.com/user-attachments/assets/54e4c892-77a7-479a-aa7a-2ad4806aff21)
+
+
+- Azure gives incremental as well as full backup options
+![image](https://github.com/user-attachments/assets/3f634a57-49e1-4d7e-8b89-0c7b65eaae9b)
+
+- Using Snapshots
+- we can create new disks with the same content.
+- If the snapshot has OS in it we can create AMI/Azure VM Image
+- Copy the snapshot to other regions
+- Share the snapshot with other accounts.
+- Automating Snapshot creation:
+    - Use Snapshot policies
+    - Azure Backup/AWS Backup
