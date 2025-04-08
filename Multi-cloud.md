@@ -604,3 +604,91 @@ Here is a comparison of the various AWS EBS volume types with respect to IOPS, T
 - Automating Snapshot creation:
     - Use Snapshot policies
     - Azure Backup/AWS Backup
+
+# April 7
+
+## Network file shares
+- Overview
+
+![image](https://github.com/user-attachments/assets/80fa63e4-9a35-49ba-afdf-477957cd1803)
+
+- Mounting happens over the network
+
+![image](https://github.com/user-attachments/assets/d3c22033-0000-4c4e-93e7-af741b3d9aaf)
+
+### Options for Network Storage
+- Here is a comparison of different network storage options in tabular format, covering their types, features, and use cases:
+
+| Type                     | Description                                                              | Key Features                                                                 | Ideal Use Cases                                   |
+|--------------------------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------|---------------------------------------------------|
+| Direct Attached Storage (DAS) | Storage directly attached to a server or workstation.                   | – Simple setup  <br> – Low cost  <br> – Limited scalability  <br> – No network sharing | Small networks, single-server environments         |
+| Network Attached Storage (NAS) | Dedicated storage device connected to a network, providing file-based data access. | – Centralized storage  <br> – Easy file sharing  <br> – Supports NFS/SMB protocols  <br> – RAID for redundancy | Small to medium businesses, file sharing           |
+| Storage Area Network (SAN)     | High-speed network that provides block-level storage access to multiple servers. | – High performance  <br> – Scalable  <br> – Uses Fibre Channel or iSCSI  <br> – Suitable for mission-critical apps | Large enterprises, data centers, high-speed needs |
+| Cloud Storage                  | Storage solutions offered by cloud providers like AWS, Azure, and Google Cloud. | – Pay-as-you-go model  <br> – Scalable on demand  <br> – Accessible globally  <br> – Managed services available | Backup, disaster recovery, remote collaboration   |
+
+
+- Examples of Products for Each Type
+
+| Type                     | Description                                                              | Key Features                                                                 | Ideal Use Cases                                   | Examples                                                                 |
+|--------------------------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------|---------------------------------------------------|--------------------------------------------------------------------------|
+| Direct Attached Storage (DAS) | Storage directly attached to a server or workstation.                   | – Simple setup  <br> – Low cost  <br> – Limited scalability  <br> – No network sharing | Small networks, single-server environments         | JBOD (Just a Bunch of Disks), RAID arrays                                |
+| Network Attached Storage (NAS) | Dedicated storage device connected to a network, providing file-based data access. | – Centralized storage  <br> – Easy file sharing  <br> – Supports NFS/SMB protocols  <br> – RAID for redundancy | Small to medium businesses, file sharing           | Synology DiskStation DS1522+, QNAP TS-233-US, TerraMaster F4-423        |
+| Storage Area Network (SAN)     | High-speed network that provides block-level storage access to multiple servers. | – High performance  <br> – Scalable  <br> – Uses Fibre Channel or iSCSI  <br> – Suitable for mission-critical apps | Large enterprises, data centers, high-speed needs | Dell EMC PowerMax, HPE Primera, IBM FlashSystem                         |
+| Cloud Storage                  | Storage solutions offered by cloud providers like AWS, Azure, and Google Cloud. | – Pay-as-you-go model  <br> – Scalable on demand  <br> – Accessible globally  <br> – Managed services available | Backup, disaster recovery, remote collaboration   | Amazon S3, Google Filestore, Microsoft Azure Blob Storage                |
+
+
+## AWS Network File share Offerings
+- EFS (Elastic File Share)
+- FSx (File Share x)
+- EFS Overview
+
+![image](https://github.com/user-attachments/assets/8d41ebc6-f127-4bf3-a0b7-b4c3d9e15f7a)
+
+
+#### EFS in existing network (VPC)
+- Create two ubuntu systems in two different zones
+
+![image](https://github.com/user-attachments/assets/641cc0cd-c04c-48b8-88e1-7e432d9f3fe1)
+
+- Now create an EFS as discussed in the class
+- [Refer Here](https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html) for instructions on how to mount
+- On ubuntu install nfs client
+```
+sudo apt update
+sudo apt-get -y install nfs-common
+```
+- Create a folder called as /projects
+- Now mount using instructions
+
+![image](https://github.com/user-attachments/assets/af682a96-9b4b-431f-9335-b71aa1a12b54)
+
+- We have mounted to /projects
+```sudo mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2,noresvport fs-07760194a1be46edf.efs.ap-south-1.amazonaws.com:/ /projects```
+
+- Now execute df -h
+![image](https://github.com/user-attachments/assets/c3ba79d6-6dee-4327-bb6a-50db164c966c)
+
+#### EFS in new network (VPC)
+- Note: Watch classroom video for steps
+-  - I will create a network and security group
+Exercise: Repeat the exact same with Redhat Instances
+
+# April 8
+
+## Azure File Storage
+- [Refer Here](https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction) for Azure file share
+- [Creating file shares](https://learn.microsoft.com/en-us/azure/storage/files/storage-how-to-use-files-portal?tabs=azure-portal)
+    - [NFS File share](https://learn.microsoft.com/en-us/azure/storage/files/storage-files-quick-create-use-linux)
+    - [SMB File share](https://learn.microsoft.com/en-us/azure/storage/files/storage-how-to-create-file-share?tabs=azure-portal)
+- [Azure File Share Tiers](https://learn.microsoft.com/en-us/azure/storage/files/storage-files-planning#available-protocols)
+- Watch the clasroom video for mounting fileshares on linux machines
+
+#### AWS Third Party Storage Solutions
+- AWS Offers a service called as fsX which is a file share supporting third party vendors
+
+#### Findout Pricing for
+- Using EFS with 100 TB with different options
+- Using FSx with 100 TB with different options
+- USing Azure File share with 100 TB
+- Usign Azure Netapp File with 100 TB
+- Note: Shared Disk and Multi-Attach EBS are used primarily for systems to quickly recover from failures i.e. Failover kind of Scenarios.
