@@ -692,3 +692,9 @@ Exercise: Repeat the exact same with Redhat Instances
 - USing Azure File share with 100 TB
 - Usign Azure Netapp File with 100 TB
 - Note: Shared Disk and Multi-Attach EBS are used primarily for systems to quickly recover from failures i.e. Failover kind of Scenarios.
+
+# April 9
+
+## Databases
+- Database as a service is offered by Cloud Providers
+- Watch classroom video to understand what database as a service is.
