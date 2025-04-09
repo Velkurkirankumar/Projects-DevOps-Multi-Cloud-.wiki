@@ -976,3 +976,27 @@ steps:
 - [Azure DevOps Steps types](https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/steps?view=azure-pipelines#list-types)
 - [Azure DevOps Tasks](https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/?view=azure-pipelines)
 
+
+# April 9
+
+## Pull requests (Merge Requests) PR
+Directly allowing push to the branches might lead to failure propagations.
+To ensure that the each change is reviewed and the tests are passing, we use pull requests
+
+![image](https://github.com/user-attachments/assets/45f17db5-2c5b-4a23-ad37-28f2dfd9f94d)
+
+- [Azure DevOps PRs](https://learn.microsoft.com/en-us/azure/devops/repos/git/about-pull-requests?view=azure-devops)
+- Watch classroom video for creating PRs
+- Next Steps:
+    - elaborate pipelines for
+        - PR:
+            - build
+            - unit test
+            - packaging
+            - code analysis
+        - Branch:
+            - build
+            - unit test
+            - packaging
+            - code analysis
+            - Functional tests
