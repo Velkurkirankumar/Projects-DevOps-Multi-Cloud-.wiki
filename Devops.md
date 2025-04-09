@@ -939,6 +939,7 @@ mvn package
 - When: whenver any change is pushed to main branch
 - Where: ON a self hosted agent
 - [Refer Here](https://github.com/dummyrepos/Spc-ado-march25/commit/721e681e4259e7593302d2f1a1a1c38db15219cb) for the first pipeline
+
 ```
 name: spring-pet-clinic
 name: spring-pet-clinic
@@ -967,6 +968,7 @@ steps:
       goals: 'package'
       testResultsFiles: '**/surefire-reports/TEST-*.xml'
 ```
+
 - [Refer Here](https://github.com/dummyrepos/Spc-ado-march25/commit/ddcd0c09c90439ca8514d2c73190913d83b936c4) for the changes with task
 
 ### Azure DevOps Steps
