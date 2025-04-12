@@ -1000,3 +1000,19 @@ To ensure that the each change is reviewed and the tests are passing, we use pul
             - packaging
             - code analysis
             - Functional tests
+
+
+# April 10
+
+### CI strategy
+- We have following usecases
+    - Developers create PRs
+    - PRs getting merged into development branch
+    - Tester need to test the application
+        - Unit tests, smoke tests, Sanity Test => every change (Day Builds)
+        - System Tests => Happen once in a day which combines all of the development activtity (Night Builds)
+
+![image](https://github.com/user-attachments/assets/7572eec0-5f79-4b14-93c7-c848e1757bbf)
+
+
+
