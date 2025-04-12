@@ -698,3 +698,67 @@ Exercise: Repeat the exact same with Redhat Instances
 ## Databases
 - Database as a service is offered by Cloud Providers
 - Watch classroom video to understand what database as a service is.
+
+
+# April 10
+
+## Database as a Service
+
+### Relational Databases
+
+- In this category of Databases, Data is stored in a database, which is categorized into tables.
+- Each Table will have columns which represent fields and rows which represent records
+- Tables will have relationships between them
+- We need DBMS to manage database, [ Softwares](https://directdevops.blog/2025/04/10/multicloud-classroom-notes-10-apr-2025/#) which offer them are
+    - Microsoft SQL Server
+    - Oracle
+    - mysql
+    - Postgres
+    - DB2
+- AWS has a service called as [ RDS](https://directdevops.blog/2025/04/10/multicloud-classroom-notes-10-apr-2025/#) where the following database engines are offered as service
+    - SQL Server
+    - Oracle
+    - mysql/mariadb
+    - Postgres
+    - SQL Server
+    - Aurora:
+        - Postgres
+        - mysql
+- Azure offers Database as a service for
+    - SQL Server
+    - mysql/maria
+    - postgres
+
+#### AWS RDS
+- Overview
+
+![image](https://github.com/user-attachments/assets/9c090ec8-f9ff-4a0a-88de-1fe77d0566a3)
+
+
+- RDS is created in the network (VPC) and requires at least two subnets provided to RDS (DB Subnet Group) while creation.
+- RDS instances can be public or private
+- RDS instances will have pricing similar to ec2 i.e. hourly billing and storage charges
+- RDS instances support disks with autoscaling (Start from 20 GB and AWS will automatically increase disk size when needed)
+- AWS Generally gives 3 ways of creating a database instance
+    - Single AZ
+    - Multi AZ
+    - Multi Az Cluster
+
+### Lets create a Single AZ mysql instance
+- Single AZ mysql
+- network: default
+- subnet group: default
+- access: public
+- free tier:
+- Watch classroom video for screen shots
+
+![image](https://github.com/user-attachments/assets/de926db6-f0a5-4fcd-b2d5-bfe5e5d1c717)
+
+![image](https://github.com/user-attachments/assets/ce8467a7-fb21-4fdc-840f-7331623c56d8)
+
+- Terms to understand
+    - Replications
+    - Failover
+- Exercise: Try creating
+    - Single Database with mysql in Azure
+    - Single Database with Postgres in AWS
