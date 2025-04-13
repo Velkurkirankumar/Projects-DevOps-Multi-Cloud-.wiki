@@ -1134,3 +1134,19 @@ steps:
 ### Exercise:
 - Add publish in the devops ci pipeline which runs once every 2 hours
 - Also add configuration = Release for CI and configuration = Debug for PR pipeline
+
+
+# April 13
+
+## Variables in pipelines
+- [Predefined variables](https://learn.microsoft.com/en-us/azure/devops/pipelines/build/variables?view=azure-devops&tabs=yaml)
+- [user defined variables](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops&tabs=yaml%2Cbatch#user-defined-variables)
+
+## Template
+- A Template is a reusable pipeline component
+- Watch classroom Recording
+
+## Azure DevOps Marketplace
+- In [Azure DevOps Marketplace](https://marketplace.visualstudio.com/azuredevops/) we can find community task
+- We can create our own [custom tasks](https://learn.microsoft.com/en-us/azure/devops/extend/develop/add-build-task?view=azure-devops)
+
