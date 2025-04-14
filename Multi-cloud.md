@@ -803,7 +803,9 @@ Exercise: Repeat the exact same with Redhat Instances
     - Azure SQL Managed Instances
 
 ### Create an azure sql database
+
 - [Refer Here](https://learn.microsoft.com/en-us/azure/azure-sql/database/single-database-create-quickstart?view=azuresql&tabs=azure-portal)
+
 ![image](https://github.com/user-attachments/assets/5f04154e-eb7c-45bc-99a5-23b3ad91a1a1)
 
 - Purchasing models
